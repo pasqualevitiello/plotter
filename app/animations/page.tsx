@@ -112,6 +112,14 @@ const studies: {
     ),
   },
   {
+    id: "silk-iris-animation",
+    label: "Motion only",
+    title: "Silk iris",
+    description:
+      "Ninety straight lines pivot around a ring. As their free ends slide along the rim, a five-pointed star opens into a circle.",
+    preview: <OneCirclePreview study="iris" />,
+  },
+  {
     id: "geneva-mechanism-animation",
     label: "Motion only",
     title: "Geneva mechanism",
@@ -174,14 +182,6 @@ const studies: {
     description:
       "A small wheel rolls inside the ring. In eleven laps its pen draws 28 petals in one continuous line, then retraces the line to erase it.",
     preview: <OneCirclePreview study="rose" />,
-  },
-  {
-    id: "silk-iris-animation",
-    label: "Motion only",
-    title: "Silk iris",
-    description:
-      "Ninety straight lines pivot around a ring. As their free ends slide along the rim, a five-pointed star opens into a circle.",
-    preview: <OneCirclePreview study="iris" />,
   },
 ];
 
