@@ -11,7 +11,7 @@
     display: none;
   }
 
-  .drawing[data-one-circle] :is(path, circle) {
+  .drawing[data-one-circle] :is(path, circle, ellipse) {
     vector-effect: non-scaling-stroke;
   }
 

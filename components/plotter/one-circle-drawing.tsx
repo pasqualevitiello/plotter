@@ -8,7 +8,6 @@ import {
   center,
   chordCount,
   fixedAngle,
-  iris,
   line,
   orbit,
   pair,
@@ -22,8 +21,9 @@ import {
   trackAngles,
   trackStep,
 } from "./one-circle-geometry";
+import { silkFrame, silkPeriod, silkPose } from "./silk-lift";
 
-export type CircleStudy = "iris" | "rose" | "wheel";
+export type CircleStudy = "silk" | "rose" | "wheel";
 const [x, y] = center;
 const pinStep = tau / chordCount;
 const radial = (angle: number, from: number, to: number) =>
@@ -111,7 +111,7 @@ function Pitch({ start, step }: { start: number; step: number }) {
 }
 
 function Guides({ study }: { study: CircleStudy }) {
-  const reach = study === "iris" ? radius + 18 : 24;
+  const reach = study === "silk" ? radius + 18 : 24;
   return (
     <g data-circle-guides="" fontSize="11" fontWeight="400">
       {study !== "wheel" && (
@@ -125,7 +125,7 @@ function Guides({ study }: { study: CircleStudy }) {
           <circle data-plotter-role="secondary" cx={x} cy={y} r={2.5} />
         </>
       )}
-      {study === "iris" && (
+      {study === "silk" && (
         <>
           <path data-plotter-role="secondary" d={ticks} />
           <Callout angle={fixedAngle}>Fixed pin</Callout>
@@ -189,9 +189,12 @@ export function OneCircleDrawing({
   return (
     <BlueprintDrawing roles>
       <g strokeLinejoin="round">
-        <Guides study={study} />
-        <circle data-plotter-role="secondary" cx={x} cy={y} r={radius} />
-        {study === "iris" && dot(polar(fixedAngle), 3.2)}
+        {study !== "silk" && (
+          <>
+            <Guides study={study} />
+            <circle data-plotter-role="secondary" cx={x} cy={y} r={radius} />
+          </>
+        )}
         {study === "wheel" && (
           <>
             <path data-plotter-role="centerline" d={rails} />
@@ -216,15 +219,25 @@ export function CircleMarks({
   phase: number;
   reveal: number;
 }) {
-  if (study === "iris") {
-    const { threads, tip } = iris(
-      phase * tau,
-      1 + Math.floor(reveal * (chordCount - 1)),
-    );
+  if (study === "silk") {
+    const pose = silkPose(phase * silkPeriod);
+    const { lower, upper, threads, pin, tip } = silkFrame(pose);
     return (
       <>
-        <path data-plotter-role="primary" d={threads} />
-        {dot(tip, 4.2)}
+        {pose.guides > 0 && (
+          <g opacity={pose.guides}>
+            <Guides study={study} />
+          </g>
+        )}
+        <g transform={`rotate(${pose.roll} ${x} ${y})`}>
+          <g data-plotter-role="secondary">
+            <ellipse {...lower} />
+            {upper && <ellipse {...upper} />}
+          </g>
+          <path data-plotter-role="primary" d={threads} />
+          {dot(pin, 3.2)}
+          {dot(tip, 4.2)}
+        </g>
       </>
     );
   }

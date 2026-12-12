@@ -8,11 +8,11 @@ import {
   type CircleStudy,
   OneCircleDrawing,
 } from "./one-circle-drawing";
+import { silkPeriod } from "./silk-lift";
 
-// Phases are fractions of a loop. The initial sweep introduces the fixed
-// pins or sliding points once, without interrupting subsequent cycles.
+// Phases are fractions of a loop. Only the wheel reveals its points on entry.
 const timing = {
-  iris: { period: 10, start: 0.12, still: 0.174, sweep: 1.65 },
+  silk: { period: silkPeriod, start: 0, still: 0, sweep: 0 },
   rose: { period: 52.8, start: 0.364, still: 0.5, sweep: 0 },
   wheel: { period: 6, start: 0.88, still: 0.88, sweep: 0.9 },
 };
