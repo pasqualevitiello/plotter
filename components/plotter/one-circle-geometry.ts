@@ -25,25 +25,6 @@ export function polar(angle: number, r = radius, [x, y] = center): Point {
   return [x + r * Math.cos(angle), y + r * Math.sin(angle)];
 }
 
-// The opening changes for all chords together. A fivefold travelling wave
-// vanishes at both extremes, leaving a circle bounded by straight lines.
-const pins = Array.from({ length: chordCount }, (_, i) => {
-  const angle = fixedAngle + (tau * i) / chordCount;
-  return { angle, start: `M${pair(polar(angle))}L` };
-});
-
-export function iris(phase: number, count: number) {
-  const opening = 1.94 + 0.74 * Math.sin(phase);
-  const amplitude = 0.33 * Math.cos(phase);
-  const end = (a: number) =>
-    polar(a + opening + amplitude * Math.cos(5 * a - 2 * phase));
-  let threads = "";
-  for (let i = 0; i < count; i++) {
-    threads += pins[i].start + pair(end(pins[i].angle));
-  }
-  return { threads, tip: end(fixedAngle) };
-}
-
 // Project one rim point onto each diameter. All projections lie on a circle
 // whose diameter connects that point to the fixed center.
 export function slider(angle: number, phase: number) {

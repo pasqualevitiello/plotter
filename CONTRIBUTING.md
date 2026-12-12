@@ -64,7 +64,8 @@ The installed skill does not depend on the website. These paths are relative to 
 | MEC-05 and OBJ-05 timelines                    | `components/plotter/production-chain-motion-drawing.tsx`, `components/plotter/newtons-cradle-motion-drawing.tsx`   |
 | Geneva and crank/piston stills and timelines   | `components/plotter/geneva-mechanism-motion-drawing.tsx`, `components/plotter/crank-piston-motion-drawing.tsx`     |
 | Slotted lever source and gallery adapter       | `examples/slotted-lever/`, `scripts/build-plotter-slotted-lever.py`, `components/plotter/slotted-lever-motion.tsx` |
-| Silk iris, Rose engine, and Phantom wheel      | `components/plotter/one-circle-geometry.ts`, `components/plotter/one-circle-drawing.tsx`                           |
+| Silk lift, Rose engine, and Phantom wheel      | `components/plotter/one-circle-geometry.ts`, `components/plotter/one-circle-drawing.tsx`                           |
+| Silk lift wire geometry and choreography       | `components/plotter/silk-lift.ts`                                                                                  |
 | One circle timelines                           | `components/plotter/one-circle-preview.tsx`                                                                        |
 | Engineering playback, fallback, and visibility | `components/plotter/engineering-motion-preview.tsx`                                                                |
 | Resolved pilot export adapter                  | `scripts/export-plotter-pilots.tsx`                                                                                |
