@@ -187,7 +187,7 @@ export default function AnimationsPage() {
       <MotionGallery
         action={
           <Link className="text-link" href="/3d" prefetch={false}>
-            Explore 3D <ArrowRightIcon aria-hidden="true" />
+            3D experiments <ArrowRightIcon aria-hidden="true" />
           </Link>
         }
         id="animations"

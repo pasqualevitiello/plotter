@@ -51,7 +51,7 @@ export const metadata: Metadata = { title: "3D experiments" };
 export default function ExperimentsPage() {
   return (
     <SiteShell current="/3d">
-      <PageIntro label="03 — 3D experiments" title="Off the page.">
+      <PageIntro label="03 — Motion" title="3D experiments">
         Each loop begins with a flat drawing. Follow the lines as they lift,
         turn, and settle back into place.
       </PageIntro>
