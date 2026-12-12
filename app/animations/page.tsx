@@ -23,6 +23,7 @@ import {
   OrbitsMotionDrawing,
   OrbitsStudy,
 } from "@/components/plotter/orbits-motion-drawing";
+import { Pantheon } from "@/components/plotter/pantheon/preview";
 import { ParticlesBlueprint } from "@/components/plotter/particles-blueprint";
 import { ParticlesMotion } from "@/components/plotter/particles-motion";
 import { PrimitivesBlueprint } from "@/components/plotter/primitives-blueprint";
@@ -201,6 +202,14 @@ const studies: {
     description:
       "A fish lifts from the drawing and banks toward you. A bend travels down its spine to the tail, whose tips return to their original 240-unit span.",
     preview: <Veiltail />,
+  },
+  {
+    id: "pantheon-animation",
+    label: "Motion only",
+    title: "Pantheon",
+    description:
+      "The Pantheon rises from its street plan. A cut through the dome shows how a sphere fits the hall, spanning its full width and reaching from floor to crown.",
+    preview: <Pantheon />,
   },
 ];
 
