@@ -68,6 +68,7 @@ The installed skill does not depend on the website. These paths are relative to 
 | Silk lift wire geometry and choreography       | `components/plotter/silk-lift.ts`                                                                                  |
 | One circle timelines                           | `components/plotter/one-circle-preview.tsx`                                                                        |
 | Clockwork butterfly plan, flight and callouts  | `components/plotter/clockwork-butterfly/`                                                                          |
+| Veiltail drawing, swim and measurements        | `components/plotter/veiltail/`                                                                                     |
 | Engineering playback, fallback, and visibility | `components/plotter/engineering-motion-preview.tsx`                                                                |
 | Resolved pilot export adapter                  | `scripts/export-plotter-pilots.tsx`                                                                                |
 | Download artifact generator                    | `scripts/build-plotter-downloads.tsx`                                                                              |
