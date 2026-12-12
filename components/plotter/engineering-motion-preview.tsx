@@ -4,6 +4,31 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import styles from "./engineering-motion-preview.module.css";
 
+// Native SVG timelines and computed frames share the same visibility rules.
+export function useMotionPlayback() {
+  const drawing = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+  const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
+
+  useEffect(() => {
+    if (!drawing.current) return;
+    let inView = false;
+    const sync = () => setVisible(inView && !document.hidden);
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      sync();
+    });
+    observer.observe(drawing.current);
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, []);
+
+  return { drawing, reducedMotion, playing: visible && !reducedMotion };
+}
+
 export function EngineeringMotionPreview({
   animated,
   children,
@@ -11,31 +36,14 @@ export function EngineeringMotionPreview({
   animated: ReactNode;
   children: ReactNode;
 }) {
-  const drawing = useRef<HTMLDivElement>(null);
+  const { drawing, reducedMotion, playing } = useMotionPlayback();
   const animation = useRef<HTMLDivElement>(null);
-  const [inView, setInView] = useState(false);
-  const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
-
-  useEffect(() => {
-    if (!drawing.current) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry) setInView(entry.isIntersecting);
-    });
-    observer.observe(drawing.current);
-    return () => observer.disconnect();
-  }, []);
-
   useEffect(() => {
     const svg = animation.current?.querySelector("svg");
     if (!svg) return;
-    const syncPlayback = () => {
-      if (reducedMotion || !inView || document.hidden) svg.pauseAnimations();
-      else svg.unpauseAnimations();
-    };
-    syncPlayback();
-    document.addEventListener("visibilitychange", syncPlayback);
-    return () => document.removeEventListener("visibilitychange", syncPlayback);
-  }, [reducedMotion, inView]);
+    if (playing) svg.unpauseAnimations();
+    else svg.pauseAnimations();
+  }, [playing]);
 
   return (
     <div className="sheet-art">
