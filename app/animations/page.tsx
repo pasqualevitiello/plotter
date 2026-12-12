@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { ClockworkButterfly } from "@/components/plotter/clockwork-butterfly/preview";
 import {
   CrankPistonMotionDrawing,
   CrankPistonStudy,
@@ -183,6 +184,14 @@ const studies: {
     description:
       "Ninety straight lines form a star inside a circle. The rim splits into two hoops that twist apart, drawing an hourglass in wire.",
     preview: <OneCirclePreview study="silk" />,
+  },
+  {
+    id: "clockwork-butterfly-animation",
+    label: "Motion only",
+    title: "Clockwork butterfly",
+    description:
+      "Four wings lift off the page. The traces follow each wingbeat and turn until the butterfly settles back into its original 452-unit span.",
+    preview: <ClockworkButterfly />,
   },
 ];
 
