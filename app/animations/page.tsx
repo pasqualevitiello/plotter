@@ -29,6 +29,7 @@ import { PrimitivesBlueprint } from "@/components/plotter/primitives-blueprint";
 import { PrimitivesMotionPreview } from "@/components/plotter/primitives-motion-preview";
 import { ProductionChainMotionDrawing } from "@/components/plotter/production-chain-motion-drawing";
 import { SlottedLeverDrawing } from "@/components/plotter/slotted-lever-drawing";
+import { Veiltail } from "@/components/plotter/veiltail/preview";
 import { PageIntro, SheetBar } from "@/components/sheet";
 import { SiteShell } from "@/components/site-shell";
 
@@ -192,6 +193,14 @@ const studies: {
     description:
       "Four wings lift off the page. The traces follow each wingbeat and turn until the butterfly settles back into its original 452-unit span.",
     preview: <ClockworkButterfly />,
+  },
+  {
+    id: "veiltail-animation",
+    label: "Motion only",
+    title: "Veiltail",
+    description:
+      "A fish lifts from the drawing and banks toward you. A bend travels down its spine to the tail, whose tips return to their original 240-unit span.",
+    preview: <Veiltail />,
   },
 ];
 

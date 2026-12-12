@@ -1,0 +1,22 @@
+.drawing {
+  container-type: inline-size;
+}
+.frame {
+  /* Make room for the enlarged traces on narrow sheets. */
+  padding-block: max(0px, (504px - 100cqi) * 65 / 560);
+}
+.frame svg {
+  display: block;
+  position: relative;
+}
+@container (max-width: 500px) {
+  .drawing [data-veiltail-guides] {
+    display: none;
+  }
+  .drawing [data-plotter-role="centerline"] {
+    stroke-dasharray: 2 2;
+  }
+  .drawing :is(path, circle) {
+    vector-effect: non-scaling-stroke;
+  }
+}
