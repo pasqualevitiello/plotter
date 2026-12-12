@@ -17,6 +17,7 @@ import { illustrations } from "@/components/plotter/illustrations";
 import { IrisApertureMotionDrawing } from "@/components/plotter/iris-aperture-motion-drawing";
 import { NewtonsCradleMotionDrawing } from "@/components/plotter/newtons-cradle-motion-drawing";
 import { NotFoundMotion } from "@/components/plotter/not-found-motion";
+import { OneCirclePreview } from "@/components/plotter/one-circle-preview";
 import {
   OrbitsMotionDrawing,
   OrbitsStudy,
@@ -42,6 +43,30 @@ const studies: {
   description: string;
   preview: ReactNode;
 }[] = [
+  {
+    id: "silk-iris-animation",
+    label: "Motion only",
+    title: "Silk iris",
+    description:
+      "Ninety straight lines pivot around a ring. As their free ends slide along the rim, a five-pointed star opens into a circle.",
+    preview: <OneCirclePreview study="iris" />,
+  },
+  {
+    id: "rose-engine-animation",
+    label: "Motion only",
+    title: "Rose engine",
+    description:
+      "A small wheel rolls inside the ring. In eleven laps its pen draws 28 petals in one continuous line, then retraces the line to erase it.",
+    preview: <OneCirclePreview study="rose" />,
+  },
+  {
+    id: "phantom-wheel-animation",
+    label: "Motion only",
+    title: "Phantom wheel",
+    description:
+      "Watch the ringed dot. It only moves left and right. Each of the 15 dots follows a straight track, yet together they form a rolling circle.",
+    preview: <OneCirclePreview study="wheel" />,
+  },
   {
     id: "primitives-animation",
     label: "GEO-01",

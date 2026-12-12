@@ -6,6 +6,20 @@
   display: none;
 }
 
+@container (max-width: 399px) {
+  .drawing[data-one-circle] [data-circle-guides] {
+    display: none;
+  }
+
+  .drawing[data-one-circle] :is(path, circle) {
+    vector-effect: non-scaling-stroke;
+  }
+
+  .drawing[data-one-circle] [data-plotter-role="centerline"] {
+    stroke-dasharray: 2 2;
+  }
+}
+
 @container (max-width: 559px) {
   .drawing [data-mechanical-study] text,
   .drawing [data-mechanical-study] [data-plotter-role="dimension"],
