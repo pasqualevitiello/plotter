@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 const links = [
   ["/illustrations", "Illustrations"],
   ["/animations", "Animations"],
+  ["/3d", "3D"],
   ["/grammar", "Grammar"],
   ["/docs", "Docs"],
 ];

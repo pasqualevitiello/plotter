@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "Use Plotter" };
 export default function DocsPage() {
   return (
     <SiteShell current="/docs">
-      <PageIntro label="04 — Docs" title="Give your agent a drawing practice.">
+      <PageIntro label="05 — Docs" title="Give your agent a drawing practice.">
         One skill, two workflows, and a shared visual grammar. Start with a
         clear relationship and finish with vectors you can edit.
       </PageIntro>
@@ -27,7 +27,7 @@ export default function DocsPage() {
                 className="group flex h-full flex-col items-start gap-3 p-5 sm:p-10"
                 href={`/docs/${document.slug}`}
               >
-                <span className="mono-label">04.{index + 1}</span>
+                <span className="mono-label">05.{index + 1}</span>
                 <span className="mt-2 font-heading text-2xl leading-tight font-medium [font-variation-settings:'GEOM'_50]">
                   {document.title}
                 </span>

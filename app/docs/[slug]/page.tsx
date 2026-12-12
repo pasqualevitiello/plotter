@@ -71,7 +71,7 @@ export default async function DocumentPage({
                   className="flex min-h-10 items-baseline gap-3 text-sm text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground"
                   href={`/docs/${document.slug}`}
                 >
-                  <span className="mono-label">04.{position + 1}</span>
+                  <span className="mono-label">05.{position + 1}</span>
                   {document.title}
                 </Link>
               </li>
@@ -79,7 +79,7 @@ export default async function DocumentPage({
           </ul>
         </nav>
         <div className="sheet-cell lg:border-s">
-          <p className="mono-label mb-5">04.{index + 1} — Docs</p>
+          <p className="mono-label mb-5">05.{index + 1} — Docs</p>
           <article className="doc-content">
             <Markdown
               remarkPlugins={[remarkGfm]}

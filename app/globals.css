@@ -566,6 +566,14 @@
       gap: 20px;
     }
   }
+  @media (max-width: 420px) {
+    .sheet-nav {
+      justify-content: space-between;
+      gap: 8px;
+      padding-inline: 12px;
+      font-size: clamp(12px, 3.8vw, 14px);
+    }
+  }
   @media (hover: hover) and (pointer: fine) {
     .sheet-nav a:hover {
       color: var(--foreground);

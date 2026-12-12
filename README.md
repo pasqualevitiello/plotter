@@ -100,7 +100,7 @@ Use motion to show what changes and what stays fixed. In this iris study, six bl
   </picture>
 </a>
 
-[Browse the motion studies](https://plotter.pasqualevitiello.com/animations) · [Read the animation workflow](https://plotter.pasqualevitiello.com/docs/animation)
+[Browse the motion studies](https://plotter.pasqualevitiello.com/animations) · [Explore 3D experiments](https://plotter.pasqualevitiello.com/3d) · [Read the animation workflow](https://plotter.pasqualevitiello.com/docs/animation)
 
 <details>
 <summary>Animate an existing drawing</summary>

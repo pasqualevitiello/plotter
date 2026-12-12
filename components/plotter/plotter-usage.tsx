@@ -28,7 +28,7 @@ export function PlotterUsage() {
     >
       <SheetBar
         id="use-plotter-heading"
-        label="04.5 — Use Plotter"
+        label="05.5 — Use Plotter"
         meta="One skill for still drawings and animation"
       />
       <div className="sheet-row sheet-cols">
