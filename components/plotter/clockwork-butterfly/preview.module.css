@@ -1,0 +1,22 @@
+.drawing {
+  container-type: inline-size;
+}
+
+/* Reserve room for the enlarged labels on small sheets before playback. */
+.frame {
+  padding-block: max(0px, (504px - 100cqi) / 5.6);
+}
+
+.frame svg {
+  position: relative;
+  display: block;
+}
+
+@container (max-width: 500px) {
+  .drawing [data-butterfly-guides] {
+    display: none;
+  }
+  .drawing :is(path, circle) {
+    vector-effect: non-scaling-stroke;
+  }
+}
