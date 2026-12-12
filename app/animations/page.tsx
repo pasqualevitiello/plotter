@@ -1,6 +1,7 @@
+import { ArrowRightIcon } from "lucide-react";
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
-import { ClockworkButterfly } from "@/components/plotter/clockwork-butterfly/preview";
+import Link from "next/link";
+import { MotionGallery, type MotionStudy } from "@/components/motion-gallery";
 import {
   CrankPistonMotionDrawing,
   CrankPistonStudy,
@@ -23,29 +24,22 @@ import {
   OrbitsMotionDrawing,
   OrbitsStudy,
 } from "@/components/plotter/orbits-motion-drawing";
-import { Pantheon } from "@/components/plotter/pantheon/preview";
 import { ParticlesBlueprint } from "@/components/plotter/particles-blueprint";
 import { ParticlesMotion } from "@/components/plotter/particles-motion";
 import { PrimitivesBlueprint } from "@/components/plotter/primitives-blueprint";
 import { PrimitivesMotionPreview } from "@/components/plotter/primitives-motion-preview";
 import { ProductionChainMotionDrawing } from "@/components/plotter/production-chain-motion-drawing";
 import { SlottedLeverDrawing } from "@/components/plotter/slotted-lever-drawing";
-import { Veiltail } from "@/components/plotter/veiltail/preview";
-import { PageIntro, SheetBar } from "@/components/sheet";
+import { PageIntro } from "@/components/sheet";
 import { SiteShell } from "@/components/site-shell";
+import { MovedStudyRedirect } from "./moved-study-redirect";
 
 const iris = illustrations.find(
   (illustration) => illustration.code === "MEC-01",
 );
 if (!iris) throw new Error("Missing animation fallback illustration: MEC-01");
 
-const studies: {
-  id: string;
-  label: string;
-  title: string;
-  description: string;
-  preview: ReactNode;
-}[] = [
+const studies: MotionStudy[] = [
   {
     id: "primitives-animation",
     label: "GEO-01",
@@ -178,85 +172,28 @@ const studies: {
       "A small wheel rolls inside the ring. In eleven laps its pen draws 28 petals in one continuous line, then retraces the line to erase it.",
     preview: <OneCirclePreview study="rose" />,
   },
-  {
-    // Keep links to the original Silk iris study working.
-    id: "silk-iris-animation",
-    label: "Motion only",
-    title: "Silk lift",
-    description:
-      "Ninety straight lines form a star inside a circle. The rim splits into two hoops that twist apart, drawing an hourglass in wire.",
-    preview: <OneCirclePreview study="silk" />,
-  },
-  {
-    id: "clockwork-butterfly-animation",
-    label: "Motion only",
-    title: "Clockwork butterfly",
-    description:
-      "Four wings lift off the page. The traces follow each wingbeat and turn until the butterfly settles back into its original 452-unit span.",
-    preview: <ClockworkButterfly />,
-  },
-  {
-    id: "veiltail-animation",
-    label: "Motion only",
-    title: "Veiltail",
-    description:
-      "A fish lifts from the drawing and banks toward you. A bend travels down its spine to the tail, whose tips return to their original 240-unit span.",
-    preview: <Veiltail />,
-  },
-  {
-    id: "pantheon-animation",
-    label: "Motion only",
-    title: "Pantheon",
-    description:
-      "The Pantheon rises from its street plan. A cut through the dome shows how a sphere fits the hall, spanning its full width and reaching from floor to crown.",
-    preview: <Pantheon />,
-  },
 ];
 
 export const metadata: Metadata = { title: "Animations" };
 export default function AnimationsPage() {
   return (
     <SiteShell current="/animations">
+      <MovedStudyRedirect />
       <PageIntro label="02 — Animations" title="An idea, in motion.">
         Watch the relationships unfold. {studies.length} animated studies keep
         their original geometry, and each becomes a still drawing when reduced
         motion is on.
       </PageIntro>
-      <section
-        aria-labelledby="animations-heading"
-        className="scroll-mt-6"
+      <MotionGallery
+        action={
+          <Link className="text-link" href="/3d" prefetch={false}>
+            3D experiments <ArrowRightIcon aria-hidden="true" />
+          </Link>
+        }
         id="animations"
-      >
-        <SheetBar
-          id="animations-heading"
-          label="02.1 — Motion studies"
-          meta={`${studies.length} studies · Respects reduced motion`}
-        />
-        {studies.map((study) => (
-          <article
-            aria-labelledby={`${study.id}-title`}
-            className="sheet-row sheet-cols scroll-mt-6"
-            id={study.id}
-            key={study.id}
-          >
-            <div className="sheet-cell flex flex-col items-start justify-center gap-3">
-              <p className="mono-label">{study.label}</p>
-              <h3
-                className="mt-3 text-2xl leading-tight"
-                id={`${study.id}-title`}
-              >
-                {study.title}
-              </h3>
-              <p className="max-w-[44ch] text-pretty text-muted-foreground">
-                {study.description}
-              </p>
-            </div>
-            <div className="flex min-w-0 flex-col justify-end">
-              {study.preview}
-            </div>
-          </article>
-        ))}
-      </section>
+        label="02.1 — Motion studies"
+        studies={studies}
+      />
     </SiteShell>
   );
 }

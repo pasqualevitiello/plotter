@@ -529,7 +529,7 @@
     }
   }
 
-  @media (max-width: 1023px) {
+  @media (max-width: 1099px) {
     .sheet-head {
       grid-template-areas:
         "brand actions"
@@ -564,6 +564,18 @@
     }
     .sheet-nav {
       gap: 20px;
+    }
+  }
+  @media (max-width: 511px) {
+    .sheet-nav {
+      flex-wrap: wrap;
+      gap: 0 12px;
+      padding-inline: 12px;
+      font-size: clamp(13px, 4vw, 14px);
+    }
+    .sheet-nav a {
+      flex: 1 0 25%;
+      justify-content: center;
     }
   }
   @media (hover: hover) and (pointer: fine) {

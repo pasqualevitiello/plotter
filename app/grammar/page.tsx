@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Visual grammar" };
 export default function GrammarPage() {
   return (
     <SiteShell current="/grammar">
-      <PageIntro label="03 — Grammar" title="Every mark means something.">
+      <PageIntro label="04 — Grammar" title="Every mark means something.">
         A line can describe a boundary, a movement, or something that is not
         there yet. Learn the difference by seeing each mark on its own.
       </PageIntro>

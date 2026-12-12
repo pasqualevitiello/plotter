@@ -12,7 +12,7 @@ export function VisualGrammar() {
     >
       <SheetBar
         id="visual-grammar-heading"
-        label="03.1 — Glossary"
+        label="04.1 — Glossary"
         meta={`${visualGrammarEntries.length} marks`}
       />
       <div className="sheet-row sheet-cols">
