@@ -1,4 +1,4 @@
-import type { Point, Sheet, Vec3 } from "./projection";
+import type { Point, Sheet, Vec3 } from "../projection";
 import {
   along,
   arc,
@@ -9,7 +9,7 @@ import {
   pi,
   rect,
   turn,
-} from "./projection";
+} from "../projection";
 import type { Pose } from "./score";
 
 // A small, deliberately schematic piece of the rione. Each pair of

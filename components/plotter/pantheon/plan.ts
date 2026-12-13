@@ -1,5 +1,5 @@
-import type { Point, Sheet, Vec3 } from "./projection";
-import { arc, ease, fine, guide, pi, rect, series, turn } from "./projection";
+import type { Point, Sheet, Vec3 } from "../projection";
+import { arc, ease, fine, guide, pi, rect, series, turn } from "../projection";
 import type { Pose } from "./score";
 
 export const radius = 21.65,

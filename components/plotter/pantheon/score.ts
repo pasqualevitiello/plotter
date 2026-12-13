@@ -1,5 +1,5 @@
+import { clamp, deg, ease, mix, pi } from "../projection";
 import { shafts } from "./plan";
-import { clamp, deg, ease, mix, pi } from "./projection";
 
 export const duration = 31;
 const planHold = 0.12;

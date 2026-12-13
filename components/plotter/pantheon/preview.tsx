@@ -3,8 +3,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { BlueprintDrawing } from "../blueprint-drawing";
 import { useMotionPlayback } from "../engineering-motion-preview";
+import { round } from "../projection";
 import { Annotations } from "./annotations";
-import { round } from "./projection";
 import { model, paint } from "./render";
 import { duration, pose } from "./score";
 
