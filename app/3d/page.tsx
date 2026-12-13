@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { MotionGallery, type MotionStudy } from "@/components/motion-gallery";
 import { ClockworkButterfly } from "@/components/plotter/clockwork-butterfly/preview";
 import { duration as flightDuration } from "@/components/plotter/clockwork-butterfly/score";
+import { EiffelTower } from "@/components/plotter/eiffel-tower/preview";
+import { duration as orbitDuration } from "@/components/plotter/eiffel-tower/score";
 import { OneCirclePreview } from "@/components/plotter/one-circle-preview";
 import { Pantheon } from "@/components/plotter/pantheon/preview";
 import { duration as pantheonDuration } from "@/components/plotter/pantheon/score";
@@ -43,6 +45,14 @@ const experiments: MotionStudy[] = [
     description:
       "The Pantheon rises from its street plan. A cut through the dome shows how a sphere fits the hall, spanning its full width and reaching from floor to crown.",
     preview: <Pantheon />,
+  },
+  {
+    id: "eiffel-tower-animation",
+    label: `${orbitDuration} s loop`,
+    title: "Eiffel Tower",
+    description:
+      "From the front, four piers line up in pairs. Follow one foot around the dial as the view rises above the antenna and the platforms nest inside the square base.",
+    preview: <EiffelTower />,
   },
 ];
 

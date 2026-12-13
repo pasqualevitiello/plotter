@@ -1,7 +1,7 @@
 import { test } from "bun:test";
 import { strict as assert } from "node:assert";
+import { camera, deg, fine, guide, ink, pi } from "../projection";
 import { radius } from "./plan";
-import { camera, deg, fine, guide, ink, pi } from "./projection";
 import { model } from "./render";
 import { rims } from "./rotunda";
 import { duration, pose } from "./score";

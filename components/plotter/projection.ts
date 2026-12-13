@@ -1,4 +1,10 @@
-import type { Pose } from "./score";
+export type View = {
+  tilt: number;
+  yaw: number;
+  scale: number;
+  x: number;
+  y: number;
+};
 
 export type Point = [number, number];
 export type Vec3 = [number, number, number];
@@ -50,9 +56,9 @@ export const ink = 1,
 export const round = (n: number) => Math.round(n * 100) / 100;
 export const xy = (p: Point | Vec3) => `${round(p[0])} ${round(p[1])}`;
 
-// Lengths are model metres. +y faces the portico, +z is up.
+// Lengths are model metres. At zero yaw +y faces the viewer, +z is up.
 // Depth is in the same projected units as x and y, positive toward the eye.
-export function camera({ tilt, yaw, scale, x, y }: Pose) {
+export function camera({ tilt, yaw, scale, x, y }: View) {
   const a = Math.cos(yaw),
     b = Math.sin(yaw);
   const c = Math.cos(tilt),
@@ -89,7 +95,7 @@ type Face = {
 };
 export type Sheet = ReturnType<typeof sheet>;
 export type Layers = [opacity: number, segments: number[]][];
-export function sheet(view: Pose) {
+export function sheet(view: View) {
   const project = camera(view);
   const cells: Face[][] = Array.from({ length: columns * rows }, () => []);
   const segments: [Vec3, Vec3, number, number][] = [];

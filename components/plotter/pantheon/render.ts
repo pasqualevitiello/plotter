@@ -1,7 +1,7 @@
+import { ease, type Layers, sheet } from "../projection";
 import { district } from "./district";
 import { mosaic, plan } from "./plan";
 import { portico } from "./portico";
-import { ease, type Layers, sheet } from "./projection";
 import { rotunda } from "./rotunda";
 import type { Pose } from "./score";
 

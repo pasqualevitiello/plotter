@@ -70,7 +70,9 @@ The installed skill does not depend on the website. These paths are relative to 
 | One circle timelines                           | `components/plotter/one-circle-preview.tsx`                                                                        |
 | Clockwork butterfly plan, flight and callouts  | `components/plotter/clockwork-butterfly/`                                                                          |
 | Veiltail drawing, swim and measurements        | `components/plotter/veiltail/`                                                                                     |
-| Pantheon plan, projection and section          | `components/plotter/pantheon/`                                                                                     |
+| Pantheon plan and section                      | `components/plotter/pantheon/`                                                                                     |
+| Eiffel Tower elevation and orbit               | `components/plotter/eiffel-tower/`                                                                                 |
+| Architectural projection and hidden lines      | `components/plotter/projection.ts`                                                                                 |
 | Engineering playback, fallback, and visibility | `components/plotter/engineering-motion-preview.tsx`                                                                |
 | Resolved pilot export adapter                  | `scripts/export-plotter-pilots.tsx`                                                                                |
 | Download artifact generator                    | `scripts/build-plotter-downloads.tsx`                                                                              |

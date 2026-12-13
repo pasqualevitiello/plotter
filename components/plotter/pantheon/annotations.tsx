@@ -1,6 +1,4 @@
 import { dimension } from "@/skills/plotter/assets/foundation/index.mjs";
-import { basin } from "./district";
-import { eye, radius, shafts, wall } from "./plan";
 import {
   camera,
   ease,
@@ -12,7 +10,9 @@ import {
   turn,
   type Vec3,
   xy,
-} from "./projection";
+} from "../projection";
+import { basin } from "./district";
+import { eye, radius, shafts, wall } from "./plan";
 import { aperture, cutStart } from "./rotunda";
 import { type Pose, windowed } from "./score";
 

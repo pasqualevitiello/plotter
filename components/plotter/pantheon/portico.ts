@@ -1,5 +1,4 @@
-import { shafts, wall } from "./plan";
-import type { Sheet, Vec3 } from "./projection";
+import type { Sheet, Vec3 } from "../projection";
 import {
   ease,
   fine,
@@ -10,7 +9,8 @@ import {
   rect,
   series,
   turn,
-} from "./projection";
+} from "../projection";
+import { shafts, wall } from "./plan";
 import type { Pose } from "./score";
 
 function prism(

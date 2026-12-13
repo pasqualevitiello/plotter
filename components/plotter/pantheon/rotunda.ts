@@ -1,6 +1,4 @@
-import { circle, eye, local, mosaic, radius as R, wall } from "./plan";
-import { column } from "./portico";
-import type { Point, Sheet, Vec3 } from "./projection";
+import type { Point, Sheet, Vec3 } from "../projection";
 import {
   arc,
   at,
@@ -15,7 +13,9 @@ import {
   polar,
   series,
   turn,
-} from "./projection";
+} from "../projection";
+import { circle, eye, local, mosaic, radius as R, wall } from "./plan";
+import { column } from "./portico";
 import type { Pose } from "./score";
 
 export const cutStart = pi / 8;
