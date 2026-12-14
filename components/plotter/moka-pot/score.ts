@@ -1,4 +1,5 @@
-import { clamp, deg, mix, pi, type View } from "../projection";
+import { step } from "../motion-timing";
+import { deg, mix, pi, type View } from "../projection";
 import { height } from "./collector";
 import { neck } from "./hardware";
 
@@ -11,12 +12,6 @@ export const front: View = {
 };
 export const duration = 22;
 export type Pose = ReturnType<typeof pose>;
-
-// Quintic moves come to rest with zero velocity and acceleration.
-function step(t: number, a: number, b: number) {
-  const x = clamp((t - a) / (b - a));
-  return x * x * x * (10 + x * (6 * x - 15));
-}
 
 function positive(n: number, margin = 18) {
   if (n <= -margin) return 0;
