@@ -1,38 +1,8 @@
 import { dimension } from "../../../skills/plotter/assets/foundation/index.mjs";
-import {
-  along,
-  camera,
-  deg,
-  fine,
-  ink,
-  type Point,
-  rect,
-  round,
-  type View,
-  xy,
-} from "../projection";
+import { along, camera, deg, type Point, rect, round, xy } from "../projection";
+import { Wireframe } from "../wireframe";
 import { floors, model, tower } from "./model";
 import { front, orbitRadius, type Pose, pose } from "./score";
-
-// Paths are batched by line role, so intersecting braces share one ink pass.
-function Structure({ view }: { view: View }) {
-  return model(view).map(([alpha, data]) => {
-    let d = "",
-      x = NaN,
-      y = NaN;
-    for (let i = 0; i < data.length; i += 4) {
-      const a = round(data[i]),
-        b = round(data[i + 1]);
-      if (x !== a || y !== b) d += `M${a} ${b}`;
-      x = round(data[i + 2]);
-      y = round(data[i + 3]);
-      d += `L${x} ${y}`;
-    }
-    const role =
-      alpha === ink ? "primary" : alpha === fine ? "secondary" : "guide";
-    return <path key={alpha} data-plotter-role={role} d={d} />;
-  });
-}
 
 function measure(
   axis: "x" | "y",
@@ -234,7 +204,7 @@ export function Drawing({
         </g>
       )}
       {p.compass > 0 && <Compass p={p} zoom={zoom} />}
-      <Structure view={p.view} />
+      <Wireframe layers={model(p.view)} />
       {p.floors > 0 && (
         <g opacity={p.floors}>
           <Floors p={p} zoom={zoom} />

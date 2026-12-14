@@ -1,6 +1,7 @@
 export type View = {
   tilt: number;
   yaw: number;
+  roll?: number;
   scale: number;
   x: number;
   y: number;
@@ -56,18 +57,22 @@ export const ink = 1,
 export const round = (n: number) => Math.round(n * 100) / 100;
 export const xy = (p: Point | Vec3) => `${round(p[0])} ${round(p[1])}`;
 
-// Lengths are model metres. At zero yaw +y faces the viewer, +z is up.
+// Lengths use the model’s own units. At zero yaw +y faces the viewer, +z is up.
 // Depth is in the same projected units as x and y, positive toward the eye.
-export function camera({ tilt, yaw, scale, x, y }: View) {
+export function camera({ tilt, yaw, roll = 0, scale, x, y }: View) {
   const a = Math.cos(yaw),
     b = Math.sin(yaw);
   const c = Math.cos(tilt),
     d = Math.sin(tilt);
+  const cos = Math.cos(roll),
+    sin = Math.sin(roll);
   return ([u, v, h]: Vec3): Vec3 => {
     const f = b * u + a * v;
+    const across = a * u - b * v;
+    const down = c * f - d * h;
     return [
-      x + scale * (a * u - b * v),
-      y + scale * (c * f - d * h),
+      x + scale * (cos * across - sin * down),
+      y + scale * (sin * across + cos * down),
       scale * (d * f + c * h),
     ];
   };

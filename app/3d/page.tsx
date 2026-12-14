@@ -4,6 +4,8 @@ import { ClockworkButterfly } from "@/components/plotter/clockwork-butterfly/pre
 import { duration as flightDuration } from "@/components/plotter/clockwork-butterfly/score";
 import { EiffelTower } from "@/components/plotter/eiffel-tower/preview";
 import { duration as orbitDuration } from "@/components/plotter/eiffel-tower/score";
+import { MokaPot } from "@/components/plotter/moka-pot/preview";
+import { duration as mokaDuration } from "@/components/plotter/moka-pot/score";
 import { OneCirclePreview } from "@/components/plotter/one-circle-preview";
 import { Pantheon } from "@/components/plotter/pantheon/preview";
 import { duration as pantheonDuration } from "@/components/plotter/pantheon/score";
@@ -53,6 +55,14 @@ const experiments: MotionStudy[] = [
     description:
       "From the front, four piers line up in pairs. Follow one foot around the dial as the view rises above the antenna and the platforms nest inside the square base.",
     preview: <EiffelTower />,
+  },
+  {
+    id: "moka-pot-animation",
+    label: `${mokaDuration} s loop`,
+    title: "Moka pot",
+    description:
+      "The two chambers part and the lid swings open. Look under the threaded collar, then follow the filter plate, basket, and gasket as they slide back together.",
+    preview: <MokaPot />,
   },
 ];
 
