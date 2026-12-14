@@ -1,3 +1,4 @@
+import { track } from "../motion-timing";
 import { deg, ease, mix, pi, type View } from "../projection";
 import { tower } from "./model";
 
@@ -14,17 +15,6 @@ export type Pose = ReturnType<typeof pose>;
 
 // Seconds, angle in degrees, angular velocity. Travel continues through
 // the plan view while the crane comes to rest directly over the antenna.
-function track(t: number, keys: [number, number, number][]) {
-  for (let i = 1; i < keys.length; i++) {
-    const [a, start, v] = keys[i - 1],
-      [b, end, w] = keys[i];
-    if (t > b) continue;
-    const u = Math.max(0, (t - a) / (b - a));
-    return mix(start, end, ease(u)) + (b - a) * u * (1 - u) * mix(v, -w, u);
-  }
-  return keys[keys.length - 1][1];
-}
-
 export function pose(t: number) {
   const turn = track(t, [
     [1.35, 0, 0],

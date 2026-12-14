@@ -73,8 +73,9 @@ The installed skill does not depend on the website. These paths are relative to 
 | Pantheon plan and section                      | `components/plotter/pantheon/`                                                                                     |
 | Eiffel Tower elevation and orbit               | `components/plotter/eiffel-tower/`                                                                                 |
 | Moka pot profile, assembly and orbit           | `components/plotter/moka-pot/`                                                                                     |
+| Racing yacht plan, hull sections and tack      | `components/plotter/racing-yacht/`                                                                                 |
 | Projection, hidden lines and wireframe drawing | `components/plotter/projection.ts`, `components/plotter/wireframe.tsx`                                             |
-| Projected drawing playback                     | `components/plotter/projected-preview.tsx`                                                                         |
+| Projected drawing playback and timing          | `components/plotter/projected-preview.tsx`, `components/plotter/motion-timing.ts`                                  |
 | Engineering playback, fallback, and visibility | `components/plotter/engineering-motion-preview.tsx`                                                                |
 | Resolved pilot export adapter                  | `scripts/export-plotter-pilots.tsx`                                                                                |
 | Download artifact generator                    | `scripts/build-plotter-downloads.tsx`                                                                              |

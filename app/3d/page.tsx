@@ -9,6 +9,8 @@ import { duration as mokaDuration } from "@/components/plotter/moka-pot/score";
 import { OneCirclePreview } from "@/components/plotter/one-circle-preview";
 import { Pantheon } from "@/components/plotter/pantheon/preview";
 import { duration as pantheonDuration } from "@/components/plotter/pantheon/score";
+import { RacingYacht } from "@/components/plotter/racing-yacht/preview";
+import { duration as yachtDuration } from "@/components/plotter/racing-yacht/score";
 import { silkPeriod } from "@/components/plotter/silk-lift";
 import { Veiltail } from "@/components/plotter/veiltail/preview";
 import { duration as swimDuration } from "@/components/plotter/veiltail/score";
@@ -63,6 +65,14 @@ const experiments: MotionStudy[] = [
     description:
       "The two chambers part and the lid swings open. Look under the threaded collar, then follow the filter plate, basket, and gasket as they slide back together.",
     preview: <MokaPot />,
+  },
+  {
+    id: "racing-yacht-animation",
+    label: `${yachtDuration} s loop`,
+    title: "Racing yacht",
+    description:
+      "Eleven lines on the deck plan meet the ribs of the hull. The sails fill and the yacht heels. From above, watch the jib cross before the boom as the yacht tacks through 78°.",
+    preview: <RacingYacht />,
   },
 ];
 
